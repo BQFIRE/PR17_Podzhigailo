@@ -1,0 +1,29 @@
+<Window x:Class="PR17.Windows.ProductDetailsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Информация о товаре" Height="420" Width="520" WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="200"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleText" FontSize="24" FontWeight="Bold"/>
+
+        <Border Grid.Row="1" Margin="0,12,0,12" Background="#FFF6EBE0" CornerRadius="12">
+            <Grid>
+                <Image x:Name="ProductImage" Stretch="Uniform" Margin="10"/>
+                <TextBlock x:Name="NoImageText" Text="Фото пока не добавлено" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2">
+            <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" Margin="0,0,0,10"/>
+            <TextBlock x:Name="InfoText" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Button Grid.Row="3" Content="Закрыть" Width="110" HorizontalAlignment="Right" Click="CloseButton_Click"/>
+    </Grid>
+</Window>

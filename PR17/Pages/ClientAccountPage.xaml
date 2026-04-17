@@ -1,0 +1,41 @@
+<Page x:Class="PR17.Pages.ClientAccountPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="ClientAccountPage">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Margin="0,0,0,16">
+            <Button Content="Назад" Width="120" Margin="0,0,12,0" Click="BackButton_Click"/>
+            <TextBlock Text="Мой аккаунт" FontSize="26" FontWeight="Bold" VerticalAlignment="Center"/>
+        </WrapPanel>
+
+        <TabControl Grid.Row="1">
+            <TabItem Header="Мои записи">
+                <DataGrid x:Name="AppointmentsGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding DateTime, StringFormat=dd.MM.yyyy HH:mm}" Width="180"/>
+                        <DataGridTextColumn Header="Мастер" Binding="{Binding Master.FullName}" Width="220"/>
+                        <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceType.Name}" Width="180"/>
+                        <DataGridTextColumn Header="Оплата" Binding="{Binding PaymentMethod}" Width="120"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="Мои заказы">
+                <DataGrid x:Name="OrdersGrid" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Номер" Binding="{Binding Id}" Width="90"/>
+                        <DataGridTextColumn Header="Дата получения" Binding="{Binding DeliveryDate, StringFormat=dd.MM.yyyy}" Width="160"/>
+                        <DataGridTextColumn Header="Оплата" Binding="{Binding PaymentMethod}" Width="130"/>
+                        <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmount}" Width="120"/>
+                        <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Page>
